@@ -2,6 +2,23 @@
 
 All notable changes to this config are recorded here. Newest first.
 
+## [Unreleased]
+
+### Added
+- Personalities: `core/personalities/` holds agent personalities as Claude Code
+  output styles; `install.sh` and `agentic inject` link it to
+  `~/.claude/output-styles`, `agentic eject` removes the link. The first one is
+  Mark, a research-assistant and chief-of-staff personality built from the useful
+  traits of JARVIS and Alfred Pennyworth and filtered by measured evidence. The
+  research behind it is in `docs/research/personalities/`.
+- Global default: no reads of `~/.claude` or other home dotfiles without explicit
+  permission, except `~/.claude/projects` and `~/.claude/output-styles`.
+
+### Changed
+- Communication rule: "fewest words that carry the full meaning", in plain
+  language, without cutting facts, caveats or bad news. Replaces the "technical
+  blog post" line.
+
 ## [0.16.0] — 2026-07-02
 
 ### Fixed
