@@ -68,9 +68,10 @@ link_skills() {
   log "skills: $target -> $source"
 }
 
-link_agents() {
-  local target="${HOME}/.claude/agents"
-  local source="${AGENTIC_ROOT}/core/agents"
+# link_dir NAME SOURCE: symlink ~/.claude/NAME -> AGENTIC_ROOT/SOURCE.
+link_dir() {
+  local target="${HOME}/.claude/$1"
+  local source="${AGENTIC_ROOT}/$2"
   run mkdir -p "${HOME}/.claude"
   if [[ -L "$target" ]]; then
     run rm "$target"
@@ -90,7 +91,7 @@ link_agents() {
     fi
   fi
   run ln -sfn "$source" "$target"
-  log "agents: $target -> $source"
+  log "$1: $target -> $source"
 }
 
 install_claude_md() {
@@ -170,7 +171,8 @@ install_settings() {
 }
 
 link_skills
-link_agents
+link_dir agents core/agents
+link_dir output-styles core/personalities
 install_claude_md
 install_mcp
 install_settings

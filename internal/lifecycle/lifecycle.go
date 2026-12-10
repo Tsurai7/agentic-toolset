@@ -29,6 +29,7 @@ const (
 	generatedName = "agentic-cfg.generated.md"
 	skillsBackup  = "skills.pre-agentic"
 	agentsBackup  = "agents.pre-agentic"
+	stylesBackup  = "output-styles.pre-agentic"
 )
 
 // Options configures an inject/eject run.
@@ -55,6 +56,10 @@ func (o *Options) skillsSource() string {
 
 func (o *Options) agentsSource() string {
 	return filepath.Join(o.Root, "core", "agents")
+}
+
+func (o *Options) stylesSource() string {
+	return filepath.Join(o.Root, "core", "personalities")
 }
 
 // GeneratedMD builds the repo-owned generated CLAUDE.md content (stub with
@@ -120,6 +125,9 @@ func Inject(o Options) error {
 	if err := injectAgents(&o, cd); err != nil {
 		return err
 	}
+	if err := injectLinked(&o, cd, "output-styles", o.stylesSource(), stylesBackup, "personalities"); err != nil {
+		return err
+	}
 
 	gen := filepath.Join(cd, generatedName)
 	md, err := GeneratedMD(o.Root)
@@ -177,6 +185,7 @@ func Eject(o Options) error {
 
 	ejectSkills(&o, cd)
 	ejectAgents(&o, cd)
+	ejectLinked(&o, cd, "output-styles", o.stylesSource(), stylesBackup, "personalities")
 
 	if !o.DryRun {
 		if removed, err := claudemd.Remove(filepath.Join(cd, "CLAUDE.md")); err != nil {

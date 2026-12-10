@@ -76,6 +76,10 @@ func TestInjectThenEjectRoundTrip(t *testing.T) {
 	if err != nil || agentsLink != filepath.Join(repoRoot(t), "core", "agents") {
 		t.Errorf("agents symlink = %q, %v", agentsLink, err)
 	}
+	stylesLink, err := os.Readlink(filepath.Join(cd, "output-styles"))
+	if err != nil || stylesLink != filepath.Join(repoRoot(t), "core", "personalities") {
+		t.Errorf("output-styles symlink = %q, %v", stylesLink, err)
+	}
 	// generated md exists with resolved content
 	gen := readFile(t, filepath.Join(cd, generatedName))
 	if strings.Contains(gen, "__AGENTIC_ROOT__") {
@@ -118,6 +122,9 @@ func TestInjectThenEjectRoundTrip(t *testing.T) {
 	}
 	if _, err := os.Lstat(filepath.Join(cd, "agents")); !os.IsNotExist(err) {
 		t.Error("eject left the agents symlink behind")
+	}
+	if _, err := os.Lstat(filepath.Join(cd, "output-styles")); !os.IsNotExist(err) {
+		t.Error("eject left the output-styles symlink behind")
 	}
 	if _, err := os.Stat(filepath.Join(cd, generatedName)); !os.IsNotExist(err) {
 		t.Error("eject left the generated md behind")
