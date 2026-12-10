@@ -15,7 +15,8 @@ import subprocess
 
 
 def run_capture(cmd: str, prompt: str, *, model: str | None = None,
-                env: dict[str, str] | None = None, timeout: int = 600) -> str:
+                env: dict[str, str] | None = None, timeout: int = 600,
+                args: list[str] | None = None) -> str:
     """Invoke a CLI agent with a prompt, returning captured stdout.
 
     `model` and `env` let the value track run the same prompt under different
@@ -36,6 +37,7 @@ def run_capture(cmd: str, prompt: str, *, model: str | None = None,
             argv += ["--output-format", "stream-json", "--verbose"]
         if model and "--model" not in argv:
             argv += ["--model", model]
+    argv += args or []
     proc_env = {**os.environ, **env} if env else None
     try:
         proc = subprocess.run(

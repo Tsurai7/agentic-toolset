@@ -420,8 +420,20 @@ def test_report_render_emits_machine_header():
     assert start != -1 and end > start, (start, end)
 
 
+def test_output_style_case_arms():
+    # A personality A/B must differ only by the style flag: same live config in
+    # both arms, --settings outputStyle on the treatment arm alone.
+    from lib import cases, render_config
+    case = {"id": "x", "prompt": "p", "hypothesis": "h", "skill": "mark",
+            "output_style": "Mark", "rubric": ["r"], "pass_condition": "treatment_preferred"}
+    assert cases.validate(case, "value") == [], cases.validate(case, "value")
+    arms = render_config.prepare(case, Path("/nonexistent"))
+    assert arms["treatment"]["args"] == ["--settings", '{"outputStyle": "Mark"}'], arms
+    assert "args" not in arms["control"] and arms["control"]["env"] == {}, arms
+
+
 def main() -> int:
-    tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
+    tests =[v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for t in tests:
         t()
         print(f"  ok  {t.__name__}")

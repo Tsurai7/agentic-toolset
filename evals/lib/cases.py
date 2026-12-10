@@ -26,8 +26,8 @@ _LOADER_KEYS = {"_track", "_path"}
 # field is introduced, so a typo (e.g. "expects") is rejected instead of
 # silently ignored.
 ALLOWED_KEYS = {
-    "conformance": {"id", "prompt", "rule", "expect", "expect_not"} | _LOADER_KEYS,
-    "value": {"id", "prompt", "hypothesis", "skill", "ablate", "rubric", "pass_condition", "n"} | _LOADER_KEYS,
+    "conformance": {"id", "prompt", "rule", "expect", "expect_not", "output_style"} | _LOADER_KEYS,
+    "value": {"id", "prompt", "hypothesis", "skill", "ablate", "rubric", "pass_condition", "n", "output_style"} | _LOADER_KEYS,
     "metric": {"id", "rule", "metric", "op", "threshold", "min_tokens", "window_sessions"} | _LOADER_KEYS,
 }
 
@@ -117,14 +117,15 @@ def validate(case: dict, track: str) -> list[str]:
         require("prompt", str)
         require("hypothesis", str)
         require("skill", str)
-        require("ablate", list)
+        if "output_style" not in case:
+            require("ablate", list)
         require("rubric", list)
         pc = case.get("pass_condition")
         if pc not in PASS_CONDITIONS:
             errors.append(f"'pass_condition' must be one of {sorted(PASS_CONDITIONS)}")
         if not case.get("rubric"):
             errors.append("value case needs a non-empty 'rubric'")
-        if not case.get("ablate"):
+        if not case.get("ablate") and not case.get("output_style"):
             errors.append("value case needs a non-empty 'ablate' (what to remove for control)")
     elif track == "metric":
         # A metric case asserts a number from local telemetry against a

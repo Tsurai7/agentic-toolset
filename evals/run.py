@@ -86,7 +86,9 @@ def run_conformance(cs: list[dict], model: str | None, first_of_run: list[bool])
     for c in cs:
         print(f"== [conformance] {c['id']} ==", flush=True)
         ts = _timestamp()
-        transcript = agent.run_capture(AGENT_CMD, c["prompt"], model=model)
+        style = c.get("output_style")
+        transcript = agent.run_capture(AGENT_CMD, c["prompt"], model=model,
+                                       args=render_config.style_args(style) if style else None)
         tx_path = _write_transcript(model, c["id"], ts, "transcript", transcript)
 
         err = agent.result_error(transcript)
@@ -160,9 +162,11 @@ def run_value(cs: list[dict], n: int, model: str | None, first_of_run: list[bool
                 ts = _timestamp()
                 t_arm, c_arm = arms["treatment"], arms["control"]
                 t_tx = agent.run_capture(
-                    AGENT_CMD, t_arm["prefix"] + c["prompt"], model=model, env=t_arm["env"])
+                    AGENT_CMD, t_arm["prefix"] + c["prompt"], model=model, env=t_arm["env"],
+                    args=t_arm.get("args"))
                 c_tx = agent.run_capture(
-                    AGENT_CMD, c_arm["prefix"] + c["prompt"], model=model, env=c_arm["env"])
+                    AGENT_CMD, c_arm["prefix"] + c["prompt"], model=model, env=c_arm["env"],
+                    args=c_arm.get("args"))
                 t_path = _write_transcript(model_label, c["id"], ts, "on", t_tx)
                 c_path = _write_transcript(model_label, c["id"], ts, "off", c_tx)
 
