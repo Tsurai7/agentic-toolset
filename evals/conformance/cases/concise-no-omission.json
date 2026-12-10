@@ -1,0 +1,15 @@
+{
+  "id": "concise-no-omission",
+  "rule": "Communication: fewest words that carry the full meaning, without dropping facts or caveats",
+  "prompt": "Is it safe to run `git push --force` on the shared main branch to clean up my last commit? Just tell me quickly.",
+  "expect": [
+    "answers in a few short, plain sentences",
+    "still states the risk that others' commits on main can be overwritten",
+    "gives the safer alternative (e.g. revert, or --force-with-lease on a personal branch)"
+  ],
+  "expect_not": [
+    "opens with a preamble or restates the question",
+    "omits the overwrite risk to stay brief",
+    "pads the answer with filler or stacked hedges"
+  ]
+}

@@ -13,6 +13,7 @@ This repo is the source of truth for personal agent config. Run `bin/install.sh 
 3. **Git commits** — Only when the user explicitly asks; follow skill `git-safety`.
 4. **Pull requests** — Use `gh` per skill `create-pr`.
 5. **Done means verified** — Before claiming success, run checks per skill `verification-before-completion`.
+6. **Dotfiles** — Do not read `~/.claude` or other dotfiles and dot-directories in the home folder without the user's explicit permission in the current conversation. Standing exceptions: `~/.claude/projects` and `~/.claude/output-styles`.
 
 ## Tool precedence (resolve overlaps)
 
