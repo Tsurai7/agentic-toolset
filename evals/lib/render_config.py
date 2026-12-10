@@ -192,25 +192,12 @@ def _render_control_config_dir(case: dict, workdir: Path) -> Path:
     return render_bare_control(workdir / "control-config", keep_skills=keep)
 
 
-def style_args(name: str) -> list[str]:
-    """CLI args that select an output style, e.g. a personality from core/personalities."""
-    return ["--settings", json.dumps({"outputStyle": name})]
-
-
 def prepare(case: dict, workdir: Path) -> dict:
     """Return arm specs: {treatment, control, strategy, confidence}.
 
     Each arm spec is {"env": dict, "prefix": str}: env overlays for run_capture,
     and a prompt prefix prepended to the case prompt.
     """
-    if case.get("output_style"):
-        # Same live config in both arms; only the treatment selects the style.
-        return {
-            "treatment": {"env": {}, "prefix": "", "args": style_args(case["output_style"])},
-            "control": {"env": {}, "prefix": ""},
-            "strategy": "output-style",
-            "confidence": "high",
-        }
     mode = strategy()
     treatment = {"env": {}, "prefix": ""}
 
